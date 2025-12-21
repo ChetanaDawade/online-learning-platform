@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio | Advanced Animations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      text-align: center;
+      padding: 120px 20px;
+      background: linear-gradient(135deg, #ff7a18, #ffb347);
+      color: black;
+    }
+
+    header h1 {
+      font-size: 60px;
+    }
+
+    header p {
+      font-size: 22px;
+      margin-top: 10px;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #ffb347;
+    }
+
+    /* ABOUT */
+    .about {
+      font-size: 20px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .skill-box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .skill-box:hover {
+      transform: scale(1.1);
+      background: #ff7a18;
+      color: black;
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      transition: 0.4s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px) scale(1.05);
+      background: #ffb347;
+      color: black;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      font-size: 20px;
+    }
+
+    footer {
+      background: black;
+      text-align: center;
+      padding: 20px;
+      font-size: 18px;
+      color: #ffb347;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header>
+    <h1 id="title">MY PORTFOLIO</h1>
+    <p id="subtitle">Portfolio Website With Advanced Animations</p>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+      Hi! I am a passionate web developer learning modern web technologies.  
+      I love creating interactive and animated websites using HTML, CSS, JavaScript and GSAP.
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill-box">HTML</div>
+      <div class="skill-box">CSS</div>
+      <div class="skill-box">JavaScript</div>
+      <div class="skill-box">GSAP Animations</div>
+      <div class="skill-box">GitHub</div>
+      <div class="skill-box">Responsive Design</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>Personal animated portfolio using HTML, CSS and GSAP.</p>
+      </div>
+
+      <div class="project-card">
+        <h3>Landing Page</h3>
+        <p>Responsive landing page with hover and scroll animations.</p>
+      </div>
+
+      <div class="project-card">
+        <h3>Mini Web App</h3>
+        <p>JavaScript based mini application.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact">
+      <p>Email: yourmail@gmail.com</p>
+      <p>Phone: +91 9876543210</p>
+    </div>
+  </section>
+
+  <footer>
+    CodTech Internship Task-1 | Portfolio Website with Advanced Animations
+  </footer>
+
+  <!-- ANIMATIONS -->
+  <script>
+    gsap.from("#title", { y: -80, opacity: 0, duration: 1 });
+    gsap.from("#subtitle", { y: 40, opacity: 0, duration: 1, delay: 0.5 });
+
+    gsap.from(".about", {
+      scrollTrigger: "#about",
+      y: 50,
+      opacity: 0,
+      duration: 1
+    });
+
+    gsap.from(".skill-box", {
+      scrollTrigger: "#skills",
+      scale: 0,
+      opacity: 0,
+      stagger: 0.2,
+      duration: 0.8
+    });
+
+    gsap.from(".project-card", {
+      scrollTrigger: "#projects",
+      y: 80,
+      opacity: 0,
+      stagger: 0.2,
+      duration: 1
+    });
+
+    gsap.from(".contact p", {
+      scrollTrigger: "#contact",
+      x: -50,
+      opacity: 0,
+      stagger: 0.2,
+      duration: 1
+    });
+  </script>
+
+</body>
+</html>

@@ -1,217 +1,129 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>My Portfolio | Advanced Animations</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      scroll-behavior: smooth;
-    }
-
-    header {
-      text-align: center;
-      padding: 120px 20px;
-      background: linear-gradient(135deg, #ff7a18, #ffb347);
-      color: black;
-    }
-
-    header h1 {
-      font-size: 60px;
-    }
-
-    header p {
-      font-size: 22px;
-      margin-top: 10px;
-    }
-
-    section {
-      padding: 80px 20px;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    h2 {
-      font-size: 42px;
-      text-align: center;
-      margin-bottom: 40px;
-      color: #ffb347;
-    }
-
-    /* ABOUT */
-    .about {
-      font-size: 20px;
-      text-align: center;
-      line-height: 1.7;
-    }
-
-    /* SKILLS */
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 20px;
-      text-align: center;
-    }
-
-    .skill-box {
-      background: #1e293b;
-      padding: 30px;
-      border-radius: 15px;
-      font-size: 20px;
-      transition: 0.3s;
-    }
-
-    .skill-box:hover {
-      transform: scale(1.1);
-      background: #ff7a18;
-      color: black;
-    }
-
-    /* PROJECTS */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 25px;
-    }
-
-    .project-card {
-      background: #1e293b;
-      padding: 25px;
-      border-radius: 15px;
-      transition: 0.4s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-12px) scale(1.05);
-      background: #ffb347;
-      color: black;
-    }
-
-    /* CONTACT */
-    .contact {
-      text-align: center;
-      font-size: 20px;
-    }
-
-    footer {
-      background: black;
-      text-align: center;
-      padding: 20px;
-      font-size: 18px;
-      color: #ffb347;
-    }
-  </style>
+    <title>Online Learning Platform</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            margin: 0;
+            text-align: center;
+        }
+        header {
+            background: #ff6600;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+        }
+        .box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        iframe {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .progress {
+            background: #ddd;
+            width: 90%;
+            margin: auto;
+            height: 20px;
+            border-radius: 10px;
+        }
+        .bar {
+            background: green;
+            height: 20px;
+            width: 0%;
+            border-radius: 10px;
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- HERO -->
-  <header>
-    <h1 id="title">MY PORTFOLIO</h1>
-    <p id="subtitle">Portfolio Website With Advanced Animations</p>
-  </header>
+<header>Online Learning Platform</header>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2>About Me</h2>
-    <div class="about">
-      Hi! I am a passionate web developer learning modern web technologies.  
-      I love creating interactive and animated websites using HTML, CSS, JavaScript and GSAP.
+<div class="box" id="loginBox">
+    <h3>Student Login</h3>
+    <input type="text" id="name" placeholder="Enter Name">
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="box" id="courseBox" style="display:none;">
+    <h3>Welcome <span id="student"></span></h3>
+
+    <h4>Video Lesson</h4>
+    <iframe height="200" src="https://www.youtube.com/embed/HGSR3FDVkkQ"></iframe>
+
+    <button onclick="completeLesson()">Complete Lesson</button>
+
+    <h4>Quiz</h4>
+    <p>HTML is a?</p>
+    <button onclick="quiz(true)">Programming Language</button>
+    <button onclick="quiz(false)">Markup Language</button>
+
+    <h4>Progress</h4>
+    <div class="progress">
+        <div class="bar" id="bar"></div>
     </div>
-  </section>
+</div>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2>My Skills</h2>
-    <div class="skills">
-      <div class="skill-box">HTML</div>
-      <div class="skill-box">CSS</div>
-      <div class="skill-box">JavaScript</div>
-      <div class="skill-box">GSAP Animations</div>
-      <div class="skill-box">GitHub</div>
-      <div class="skill-box">Responsive Design</div>
-    </div>
-  </section>
+<script>
+    var progress = 0;
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <h2>My Projects</h2>
-    <div class="projects">
-      <div class="project-card">
-        <h3>Portfolio Website</h3>
-        <p>Personal animated portfolio using HTML, CSS and GSAP.</p>
-      </div>
+    if(localStorage.getItem("student")){
+        showCourse();
+    }
 
-      <div class="project-card">
-        <h3>Landing Page</h3>
-        <p>Responsive landing page with hover and scroll animations.</p>
-      </div>
+    function login(){
+        var name = document.getElementById("name").value;
+        if(name !== ""){
+            localStorage.setItem("student", name);
+            showCourse();
+        }
+    }
 
-      <div class="project-card">
-        <h3>Mini Web App</h3>
-        <p>JavaScript based mini application.</p>
-      </div>
-    </div>
-  </section>
+    function showCourse(){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("courseBox").style.display = "block";
+        document.getElementById("student").innerText = localStorage.getItem("student");
+    }
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <div class="contact">
-      <p>Email: yourmail@gmail.com</p>
-      <p>Phone: +91 9876543210</p>
-    </div>
-  </section>
+    function completeLesson(){
+        progress = 50;
+        updateProgress();
+        alert("Lesson Completed!");
+    }
 
-  <footer>
-    CodTech Internship Task-1 | Portfolio Website with Advanced Animations
-  </footer>
+    function quiz(correct){
+        if(correct){
+            progress = 100;
+            updateProgress();
+            alert("Correct Answer! Quiz Passed");
+        }else{
+            alert("Wrong Answer!");
+        }
+    }
 
-  <!-- ANIMATIONS -->
-  <script>
-    gsap.from("#title", { y: -80, opacity: 0, duration: 1 });
-    gsap.from("#subtitle", { y: 40, opacity: 0, duration: 1, delay: 0.5 });
-
-    gsap.from(".about", {
-      scrollTrigger: "#about",
-      y: 50,
-      opacity: 0,
-      duration: 1
-    });
-
-    gsap.from(".skill-box", {
-      scrollTrigger: "#skills",
-      scale: 0,
-      opacity: 0,
-      stagger: 0.2,
-      duration: 0.8
-    });
-
-    gsap.from(".project-card", {
-      scrollTrigger: "#projects",
-      y: 80,
-      opacity: 0,
-      stagger: 0.2,
-      duration: 1
-    });
-
-    gsap.from(".contact p", {
-      scrollTrigger: "#contact",
-      x: -50,
-      opacity: 0,
-      stagger: 0.2,
-      duration: 1
-    });
-  </script>
+    function updateProgress(){
+        document.getElementById("bar").style.width = progress + "%";
+    }
+</script>
 
 </body>
 </html>
